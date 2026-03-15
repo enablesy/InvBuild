@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVICTUS — Builder's Bible</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06080a;
+  --bg2:#090c10;
+  --surface:#0e1218;
+  --surface2:#131820;
+  --border:#1c2330;
+  --border2:#252f40;
+  --text:#b8c4d0;
+  --text-dim:#5a6878;
+  --text-bright:#dce6f0;
+  --gold:#c9a84c;
+  --gold2:#e8c96a;
+  --gold-dim:#2a200a;
+  --sand:#d4b896;
+  --sand-dim:#1e1510;
+  --blue:#4a8fc4;
+  --blue2:#6aafea;
+  --blue-dim:#0a1525;
+  --greece:#5b9bd5;
+  --egypt:#c4963a;
+  --red:#c44a4a;
+  --green:#4a9c6a;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Crimson Pro',serif;
+  font-size:17px;
+  line-height:1.75;
+  min-height:100vh;
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  width:240px;
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  height:100vh;
+  position:fixed;top:0;left:0;
+  overflow-y:auto;
+  display:flex;flex-direction:column;
+  z-index:50;
+}
+.sb-header{
+  padding:24px 20px 20px;
+  border-bottom:1px solid var(--border);
+}
+.sb-title{
+  font-family:'Cinzel',serif;
+  font-size:.85rem;font-weight:700;
+  color:var(--gold);letter-spacing:.12em;
+  margin-bottom:3px;
+}
+.sb-sub{
+  font-size:.72rem;color:var(--text-dim);
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:.05em;
+}
+.sb-section{padding:14px 12px 4px}
+.sb-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text-dim);padding:0 8px;margin-bottom:6px;
+}
+.sb-link{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 10px;border-radius:5px;
+  color:var(--text-dim);text-decoration:none;
+  font-size:.8rem;font-family:'Crimson Pro',serif;
+  transition:all .15s;cursor:pointer;
+  border:none;background:none;width:100%;text-align:left;
+}
+.sb-link:hover{background:var(--surface);color:var(--text-bright)}
+.sb-link.active{
+  background:rgba(201,168,76,0.08);
+  color:var(--gold);
+  border-left:2px solid var(--gold);
+  margin-left:-2px;
+}
+.sb-dot{
+  width:6px;height:6px;border-radius:50%;flex-shrink:0;
+}
+.dot-greece{background:var(--greece)}
+.dot-egypt{background:var(--egypt)}
+.dot-neutral{background:var(--text-dim)}
+.dot-gold{background:var(--gold)}
+
+/* ── MAIN ── */
+#main{
+  margin-left:240px;
+  min-width:0;
+  overflow-x:hidden;
+  width:calc(100% - 240px);
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:420px;
+  background:
+    linear-gradient(to bottom, rgba(6,8,10,0) 60%, var(--bg) 100%),
+    linear-gradient(135deg, #0a0e14 0%, #0d1520 50%, #0a0c10 100%);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-end;
+  padding:60px 72px 56px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 60% at 20% 40%, rgba(90,155,213,0.07), transparent 60%),
+    radial-gradient(ellipse 40% 50% at 80% 60%, rgba(196,150,58,0.07), transparent 60%);
+}
+.hero-divider{
+  position:absolute;top:0;left:50%;bottom:0;width:1px;
+  background:linear-gradient(to bottom, transparent, rgba(201,168,76,0.15) 40%, rgba(201,168,76,0.15) 60%, transparent);
+}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);opacity:.5}
+.hero-h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:900;
+  color:var(--text-bright);
+  line-height:1.05;
+  letter-spacing:.02em;
+  margin-bottom:20px;
+}
+.hero-h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg, var(--greece), var(--gold), var(--egypt));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-desc{
+  font-size:1.05rem;color:var(--text-dim);
+  max-width:520px;line-height:1.85;
+  font-style:italic;
+}
+
+/* ── CHAPTERS ── */
+.chapter{
+  padding:72px 72px 64px;
+  border-bottom:1px solid var(--border);
+  max-width:960px;
+}
+
+.ch-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text-dim);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.ch-eyebrow .num{color:var(--gold)}
+.ch-h2{
+  font-family:'Cinzel',serif;
+  font-size:1.9rem;font-weight:700;
+  color:var(--text-bright);
+  margin-bottom:10px;line-height:1.15;
+}
+.ch-lead{
+  font-size:1.05rem;color:var(--text-dim);
+  font-style:italic;max-width:600px;
+  line-height:1.85;margin-bottom:36px;
+  border-left:2px solid var(--border2);
+  padding-left:16px;
+}
+
+.sec{margin-bottom:44px}
+.sec-h3{
+  font-family:'Cinzel',serif;
+  font-size:1.1rem;font-weight:600;
+  color:var(--gold2);margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-h3::after{content:'';flex:1;height:1px;background:var(--border)}
+
+p{color:var(--text);font-size:.97rem;line-height:1.85;margin-bottom:14px}
+p:last-child{margin-bottom:0}
+strong{color:var(--text-bright);font-weight:600}
+em{color:var(--gold);font-style:italic}
+
+/* ── FACTION SPLIT ── */
+.faction-split{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;border-radius:10px;overflow:hidden;
+  border:1px solid var(--border);margin:24px 0;
+}
+.faction-col{padding:24px 22px}
+.faction-col.greece{
+  background:linear-gradient(135deg, rgba(10,21,37,0.95), rgba(10,18,30,0.98));
+  border-right:1px solid var(--border);
+}
+.faction-col.egypt{
+  background:linear-gradient(135deg, rgba(20,14,6,0.95), rgba(16,12,6,0.98));
+}
+.faction-name{
+  font-family:'Cinzel',serif;font-size:.75rem;
+  font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.faction-col.greece .faction-name{color:var(--greece)}
+.faction-col.egypt .faction-name{color:var(--egypt)}
+.faction-name::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+}
+.faction-col.greece .faction-name::before{background:var(--greece)}
+.faction-col.egypt .faction-name::before{background:var(--egypt)}
+.faction-item{
+  font-size:.88rem;color:var(--text-dim);
+  padding:5px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:8px;line-height:1.5;
+}
+.faction-item:last-child{border-bottom:none}
+.faction-item .fi-key{
+  color:var(--text-bright);font-weight:600;
+  min-width:90px;flex-shrink:0;font-size:.84rem;
+}
+
+/* ── PALETTE ── */
+.palette{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin:16px 0;
+}
+.swatch{
+  display:flex;flex-direction:column;
+  align-items:center;gap:6px;
+}
+.swatch-color{
+  width:52px;height:52px;border-radius:6px;
+  border:1px solid rgba(255,255,255,0.06);
+  position:relative;overflow:hidden;
+}
+.swatch-color::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+}
+.swatch-name{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;color:var(--text-dim);
+  text-align:center;max-width:60px;line-height:1.3;
+}
+.swatch-prio{
+  font-size:.55rem;padding:1px 5px;border-radius:3px;
+  font-family:'JetBrains Mono',monospace;
+}
+.prio-main{background:rgba(201,168,76,0.15);color:var(--gold)}
+.prio-acc{background:rgba(90,155,213,0.1);color:var(--blue)}
+.prio-acc2{background:rgba(196,150,58,0.1);color:var(--egypt)}
+.prio-detail{background:rgba(180,180,180,0.08);color:var(--text-dim)}
+
+/* ── BLOCK LIST ── */
+.block-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:8px;margin:16px 0;
+}
+.block-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;padding:10px 12px;
+  display:flex;align-items:center;gap:10px;
+}
+.block-icon{
+  width:32px;height:32px;border-radius:4px;
+  flex-shrink:0;border:1px solid rgba(255,255,255,0.05);
+}
+.block-info{}
+.block-name{font-size:.83rem;color:var(--text-bright);font-weight:600;font-family:'JetBrains Mono',monospace}
+.block-role{font-size:.72rem;color:var(--text-dim)}
+
+/* ── CALLOUTS ── */
+.callout{
+  border-radius:8px;padding:14px 16px;
+  margin:20px 0;display:flex;gap:12px;
+  font-size:.9rem;
+}
+.callout-icon{font-size:1rem;flex-shrink:0;margin-top:2px}
+.callout-body{color:var(--text);line-height:1.7}
+.callout-body strong{display:block;margin-bottom:4px;font-size:.88rem}
+.callout.info{background:rgba(74,143,196,0.06);border:1px solid rgba(74,143,196,0.18)}
+.callout.info .callout-body strong{color:var(--blue2)}
+.callout.warn{background:rgba(196,150,58,0.06);border:1px solid rgba(196,150,58,0.18)}
+.callout.warn .callout-body strong{color:var(--egypt)}
+.callout.tip{background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.15)}
+.callout.tip .callout-body strong{color:var(--gold2)}
+.callout.rule{background:rgba(180,60,60,0.05);border:1px solid rgba(180,60,60,0.18)}
+.callout.rule .callout-body strong{color:#d47070}
+
+/* ── STRUCTURE DIAGRAM ── */
+.structure{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;padding:20px 22px;
+  margin:16px 0;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;line-height:2;
+  color:var(--text-dim);
+  white-space:pre;overflow-x:auto;
+}
+.structure .hl-g{color:var(--greece)}
+.structure .hl-e{color:var(--egypt)}
+.structure .hl-gold{color:var(--gold)}
+.structure .hl-w{color:var(--text-bright)}
+.structure .hl-dim{color:var(--text-dim)}
+
+/* ── WORLDEDIT BOX ── */
+.we-box{
+  background:var(--bg);
+  border:1px solid var(--border2);
+  border-radius:8px;padding:18px 20px;
+  margin:16px 0;
+}
+.we-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+  display:flex;align-items:center;gap:6px;
+}
+.we-title::before{content:'//';color:var(--text-dim)}
+.we-cmd{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.8rem;color:#a8c4e0;
+  background:rgba(0,0,0,0.3);
+  border-radius:4px;padding:6px 10px;
+  margin-bottom:6px;display:block;
+}
+.we-desc{font-size:.82rem;color:var(--text-dim);margin-bottom:10px;padding-left:4px}
+
+/* ── TERRITORY CARDS ── */
+.territory-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:12px;margin:20px 0;
+}
+.territory-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:16px;
+  border-top:2px solid transparent;
+  transition:border-color .2s;
+}
+.territory-card.greece{border-top-color:var(--greece)}
+.territory-card.egypt{border-top-color:var(--egypt)}
+.territory-card.neutral{border-top-color:var(--gold)}
+.tc-name{
+  font-family:'Cinzel',serif;font-size:.9rem;font-weight:700;
+  color:var(--text-bright);margin-bottom:4px;
+}
+.tc-type{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.territory-card.greece .tc-type{color:var(--greece)}
+.territory-card.egypt .tc-type{color:var(--egypt)}
+.territory-card.neutral .tc-type{color:var(--gold)}
+.tc-desc{font-size:.84rem;color:var(--text-dim);line-height:1.6;margin-bottom:10px}
+.tc-tags{display:flex;flex-wrap:wrap;gap:4px}
+.tc-tag{
+  font-size:.62rem;padding:2px 7px;border-radius:3px;
+  font-family:'JetBrains Mono',monospace;
+  background:var(--surface2);border:1px solid var(--border2);
+  color:var(--text-dim);
+}
+
+/* ── SCALE GUIDE ── */
+.scale-guide{
+  display:flex;flex-direction:column;gap:8px;
+  margin:16px 0;
+}
+.scale-row{
+  display:grid;grid-template-columns:160px 80px 1fr;
+  gap:12px;align-items:center;
+  padding:10px 14px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;font-size:.86rem;
+}
+.scale-name{color:var(--text-bright);font-weight:600}
+.scale-size{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.75rem;color:var(--gold);
+}
+.scale-desc{color:var(--text-dim);font-size:.82rem}
+
+/* ── CHECKLIST ── */
+.checklist{list-style:none;padding:0;margin:16px 0}
+.checklist li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:7px 0;border-bottom:1px solid var(--border);
+  font-size:.9rem;color:var(--text);line-height:1.5;
+}
+.checklist li:last-child{border-bottom:none}
+.checklist li::before{
+  content:'□';color:var(--text-dim);
+  flex-shrink:0;margin-top:1px;font-size:1rem;
+}
+
+/* ── REFERENCE IMG MOCK ── */
+.ref-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:8px;margin:20px 0;
+}
+.ref-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;
+}
+.ref-visual{
+  height:80px;display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;
+  position:relative;overflow:hidden;
+}
+.ref-caption{
+  padding:8px 10px;font-size:.75rem;
+  color:var(--text-dim);font-style:italic;
+  line-height:1.4;
+}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  #sidebar{display:none}
+  .chapter{padding:40px 24px}
+  .faction-split{grid-template-columns:1fr}
+  .ref-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-header">
+    <div class="sb-title">INVICTUS</div>
+    <div class="sb-sub">Builder's Bible v1.0</div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-label">Fundamentos</div>
+    <a class="sb-link" href="#filosofia"><span class="sb-dot dot-gold"></span>Filosofía Visual</a>
+    <a class="sb-link" href="#escala"><span class="sb-dot dot-gold"></span>Escala y Proporciones</a>
+    <a class="sb-link" href="#lobby"><span class="sb-dot dot-gold"></span>El Lobby</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-label">Las Facciones</div>
+    <a class="sb-link" href="#grecia"><span class="sb-dot dot-greece"></span>Grecia — El Norte</a>
+    <a class="sb-link" href="#egipto"><span class="sb-dot dot-egypt"></span>Egipto — El Sur</a>
+    <a class="sb-link" href="#zona-central"><span class="sb-dot dot-neutral"></span>Zona Central</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-label">Los Territorios</div>
+    <a class="sb-link" href="#territorios-lista"><span class="sb-dot dot-neutral"></span>Los 25 Territorios</a>
+    <a class="sb-link" href="#nucleo"><span class="sb-dot dot-gold"></span>El Núcleo</a>
+    <a class="sb-link" href="#infraestructura"><span class="sb-dot dot-neutral"></span>Torres y Murallas</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-label">Técnico</div>
+    <a class="sb-link" href="#worldedit"><span class="sb-dot dot-neutral"></span>WorldEdit Esencial</a>
+    <a class="sb-link" href="#regiones"><span class="sb-dot dot-neutral"></span>Regiones WorldGuard</a>
+    <a class="sb-link" href="#checklist"><span class="sb-dot dot-gold"></span>Checklist Final</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-divider"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Builder's Bible</div>
+    <h1 class="hero-h1">Construir<br><em>INVICTUS</em></h1>
+    <p class="hero-desc">Una guía para dar forma física al mundo. Paletas de bloques, proporciones, identidad visual de cada facción, y cómo ejecutarlo con WorldEdit.</p>
+  </div>
+</div>
+
+<!-- 01 FILOSOFIA -->
+<div class="chapter" id="filosofia">
+  <div class="ch-eyebrow"><span class="num">01</span>filosofia-visual.md</div>
+  <h2 class="ch-h2">Filosofía Visual</h2>
+  <p class="ch-lead">Antes de colocar un bloque, hay que entender qué sensación debe producir cada zona. INVICTUS no es un servidor bonito — es un servidor que se siente antiguo, poderoso y en conflicto.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">La tensión que define el mundo</h3>
+    <p>El mapa entero está construido sobre una sola idea: <strong>dos civilizaciones en el pico de su poder, a punto de destruirse mutuamente.</strong> No son ruinas olvidadas. No es un mundo postapocalíptico. Es un mundo <em>vivo y en guerra</em>.</p>
+    <p>Esto significa que los edificios están completos, las antorchas encendidas, los estandartes ondeando. El desgaste viene del conflicto activo — grietas en las murallas por catapultas, marcas de fuego en las puertas, sangre en las escaleras. No abandono, sino <strong>batalla constante</strong>.</p>
+
+    <div class="faction-split">
+      <div class="faction-col greece">
+        <div class="faction-name">Grecia</div>
+        <div class="faction-item"><span class="fi-key">Sensación</span>Orden, razón, gloria marcial</div>
+        <div class="faction-item"><span class="fi-key">Luz</span>Blanca y fría, reflejos en mármol</div>
+        <div class="faction-item"><span class="fi-key">Formas</span>Columnas, arcos, simetría estricta</div>
+        <div class="faction-item"><span class="fi-key">Altura</span>Vertical — torres, templos en colinas</div>
+        <div class="faction-item"><span class="fi-key">Materiales</span>Piedra, cuarzo, mármol, metal</div>
+        <div class="faction-item"><span class="fi-key">Referencia</span>Atenas, Esparta, templo de Zeus</div>
+      </div>
+      <div class="faction-col egypt">
+        <div class="faction-name">Egipto</div>
+        <div class="faction-item"><span class="fi-key">Sensación</span>Misterio, eternidad, poder divino</div>
+        <div class="faction-item"><span class="fi-key">Luz</span>Dorada y cálida, sombras profundas</div>
+        <div class="faction-item"><span class="fi-key">Formas</span>Masas sólidas, pirámides, horizontalidad</div>
+        <div class="faction-item"><span class="fi-key">Altura</span>Horizontal — plataformas, recintos amurallados</div>
+        <div class="faction-item"><span class="fi-key">Materiales</span>Arenisca, terracota, oro, obsidiana</div>
+        <div class="faction-item"><span class="fi-key">Referencia</span>Karnak, Abu Simbel, Valle del Nilo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Las tres reglas que no se rompen</h3>
+    <div class="callout rule">
+      <div class="callout-icon">⚔</div>
+      <div class="callout-body"><strong>Regla 1 — Separación visual total</strong>Un jugador que llega al norte debe saber que está en Grecia sin leer ningún cartel. Un jugador en el sur debe sentir Egipto en cada bloque. Si mezclas terracota naranja con cuarzo blanco sin intención narrativa, rompes la ilusión del mundo.</div>
+    </div>
+    <div class="callout rule">
+      <div class="callout-icon">⚔</div>
+      <div class="callout-body"><strong>Regla 2 — Escala que impresiona</strong>Los templos, capitales y estructuras principales deben ser más grandes de lo que parece necesario. Un templo pequeño parece decorado. Un templo enorme parece divino. INVICTUS tiene que hacer que el jugador se sienta pequeño en los momentos correctos.</div>
+    </div>
+    <div class="callout rule">
+      <div class="callout-icon">⚔</div>
+      <div class="callout-body"><strong>Regla 3 — El terreno cuenta historia</strong>No es solo donde construyes — es cómo el terreno mismo habla. El norte de Grecia tiene montañas angulares. El sur de Egipto tiene dunas y llanuras abiertas. La zona central es caos geológico, como si dos fuerzas contrarias deformaran la tierra.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 ESCALA -->
+<div class="chapter" id="escala">
+  <div class="ch-eyebrow"><span class="num">02</span>escala-proporciones.md</div>
+  <h2 class="ch-h2">Escala y Proporciones</h2>
+  <p class="ch-lead">El error más común de builders intermedios es construir todo a escala humana. En Minecraft el jugador mide 2 bloques. Para que algo parezca <em>monumental</em>, tiene que estar fuera de esa escala.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">Guía de tamaños por tipo de estructura</h3>
+    <div class="scale-guide">
+      <div class="scale-row">
+        <span class="scale-name">Capitales</span>
+        <span class="scale-size">200×200+</span>
+        <span class="scale-desc">Atenas del Norte y Ciudad de Ra. Las más grandes del mapa. Deben verse desde lejos.</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-name">Templos principales</span>
+        <span class="scale-size">80×80 – 120×120</span>
+        <span class="scale-desc">Monte Olimpo, Templo de Anubis. Deben intimidar al acercarse.</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-name">Territorios grandes</span>
+        <span class="scale-size">60×60 – 80×80</span>
+        <span class="scale-desc">Puertos, fortalezas, templos secundarios.</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-name">Territorios medianos</span>
+        <span class="scale-size">40×40 – 60×60</span>
+        <span class="scale-desc">Aldeas, campamentos, ruinas habitadas.</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-name">Territorios pequeños</span>
+        <span class="scale-size">20×20 – 40×40</span>
+        <span class="scale-desc">Puestos de avanzada, torres de vigilancia, pasos.</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-name">Columnas griegas</span>
+        <span class="scale-size">12–18 bloques alto</span>
+        <span class="scale-desc">Nunca menos de 10. Una columna de 6 es decorativa. Una de 15 es arquitectura.</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-name">Pirámides</span>
+        <span class="scale-size">40×40 base mínima</span>
+        <span class="scale-desc">Una pirámide de 20×20 parece una montaña de arena. 60×60 parece una pirámide.</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-name">Puertas de ciudad</span>
+        <span class="scale-size">8–12 bloques alto</span>
+        <span class="scale-desc">La puerta tiene que hacer que el jugador se sienta pequeño al pasar.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Truco de proporciones — la regla del 3x</h3>
+    <p>Cuando termines una estructura y pienses "ya está bien de tamaño", <strong>multiplícala por 1.5</strong>. Lo que parece enorme en el editor de builds, se ve normal cuando hay jugadores caminando por dentro. Las estructuras que recordamos en servidores son siempre las que al principio parecían exageradas.</p>
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body"><strong>Cómo testear escala</strong>Coloca un bloque de lana rosa en el suelo frente a tu estructura. Ese bloque es un jugador. Si la puerta tiene menos de 3× la altura del bloque rosa, es demasiado pequeña. Si la torre no se ve desde 150 bloques de distancia, es demasiado pequeña.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 LOBBY -->
+<div class="chapter" id="lobby">
+  <div class="ch-eyebrow"><span class="num">03</span>lobby.md</div>
+  <h2 class="ch-h2">El Lobby</h2>
+  <p class="ch-lead">El lobby es la primera impresión. Tiene que comunicar en 10 segundos quién es INVICTUS y por qué este servidor es diferente. No es decorativo — es una declaración.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">Concepto: La Sala del Juicio</h3>
+    <p>El lobby no pertenece ni a Grecia ni a Egipto. Es un <strong>espacio neutro y antiguo</strong>, como si existiera antes que ambas civilizaciones. Piedra negra pulida, relieves de ambas culturas grabados en las paredes, fuego eterno en pedestales centrales.</p>
+    <p>Al fondo: dos portales monumentales. Uno azul frío (Grecia), uno dorado cálido (Egipto). El jugador entra aquí y debe sentir que está a punto de tomar una decisión que importa.</p>
+
+    <div class="structure"><span class="hl-gold">                    [ SPAWN POINT ]
+                         ↓ jugador aparece aquí
+</span>
+<span class="hl-w">          ┌─────────────────────────────────────┐
+          │                                     │
+          │    Sala central circular             │
+          │    Mosaico en el suelo (8 radios)   │
+          │    4 pedestales con fuego eterno    │
+          │                                     │
+     ┌────┤    Estatua central 20 bloques alto  ├────┐
+     │    │    (figura abstracta, ni griega     │    │
+     │    │     ni egipcia — el Caos primordial)│    │
+     │    └──────────────┬──────────────────────┘    │
+     │                   │                            │
+</span><span class="hl-g">  [ PORTAL GRECIA ]    │              [ PORTAL EGIPTO ]</span><span class="hl-e">
+  Arco de cuarzo        │              Arco de arenisca
+  Luz azul              │              Luz dorada
+  Águilas en relieve    │              Ojos de Horus</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Paleta de bloques del Lobby</h3>
+    <div class="palette">
+      <div class="swatch"><div class="swatch-color" style="background:#1a1a1f"></div><div class="swatch-name">Blackstone</div><span class="swatch-prio prio-main">base</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#2a2a35"></div><div class="swatch-name">Deepslate pulido</div><span class="swatch-prio prio-main">base</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#3a3040"></div><div class="swatch-name">Basalto liso</div><span class="swatch-prio prio-acc">acento</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#c9a84c"></div><div class="swatch-name">Bloques de oro</div><span class="swatch-prio prio-acc">acento</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#e8e8e0"></div><div class="swatch-name">Cuarzo liso</div><span class="swatch-prio prio-detail">detalle</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#d4916a"></div><div class="swatch-name">Terracota naranja</div><span class="swatch-prio prio-detail">detalle</span></div>
+    </div>
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body"><strong>El mosaico del suelo</strong>Usa deepslate pulido negro como base y traza 8 radios en bloques de oro que lleguen desde el centro hasta los bordes. En los sectores entre radios, alterna terracota marrón oscura y basalto. El resultado es un símbolo que parece antiguo y misterioso sin ser de ninguna facción.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Los dos portales de facción</h3>
+    <div class="faction-split">
+      <div class="faction-col greece">
+        <div class="faction-name">Portal de Grecia</div>
+        <div class="faction-item"><span class="fi-key">Forma</span>Arco de medio punto, columnas dóricas a los lados</div>
+        <div class="faction-item"><span class="fi-key">Bloques</span>Cuarzo liso, cuarzo en pilares, losas de cuarzo</div>
+        <div class="faction-item"><span class="fi-key">Efectos</span>Partículas azules, antorchas de soul fire</div>
+        <div class="faction-item"><span class="fi-key">Relieves</span>Rayos de Zeus, escudos, lanzas grabadas en piedra</div>
+        <div class="faction-item"><span class="fi-key">Tamaño</span>Mínimo 12 bloques de alto, 8 de ancho</div>
+      </div>
+      <div class="faction-col egypt">
+        <div class="faction-name">Portal de Egipto</div>
+        <div class="faction-item"><span class="fi-key">Forma</span>Trapezoid (más ancho en la base), pilonos egipcios</div>
+        <div class="faction-item"><span class="fi-key">Bloques</span>Arenisca lisa, arenisca tallada, terracota amarilla</div>
+        <div class="faction-item"><span class="fi-key">Efectos</span>Partículas doradas, antorchas normales en pedestales</div>
+        <div class="faction-item"><span class="fi-key">Relieves</span>Ojos de Horus, jeroglíficos, siluetas de Anubis</div>
+        <div class="faction-item"><span class="fi-key">Tamaño</span>Mínimo 14 bloques de alto, 10 de ancho en la base</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 GRECIA -->
+<div class="chapter" id="grecia">
+  <div class="ch-eyebrow"><span class="num">04</span>grecia-el-norte.md</div>
+  <h2 class="ch-h2">Grecia — El Norte</h2>
+  <p class="ch-lead">El territorio griego ocupa el norte del mapa. Terreno montañoso, costa rocosa, verdes escasos. Una civilización que domina por fuerza y arquitectura, no por magia.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">El terreno griego</h3>
+    <p>El norte debe sentirse <strong>elevado y anguloso</strong>. Montañas con picos definidos, no suaves. Valles estrechos entre ellas donde se construyen los campamentos. La costa es acantilados, no playas.</p>
+    <p>Elementos de terreno clave: riscos de piedra gris, pinos escasos (árboles con pocas ramas, altos), agua en forma de ríos rápidos y cascadas, poca tierra plana — la arquitectura griega lucha contra el terreno, no vive en armonía con él.</p>
+    <div class="callout info">
+      <div class="callout-icon">🏔</div>
+      <div class="callout-body"><strong>Cómo lograr el terreno correcto</strong>Usa //set stone, //set cobblestone y //set gravel en proporciones 60/30/10 para las rocas. Añade faces de andesite pulido en los cortes verticales de las montañas. El musgo (mossy cobblestone) va solo en las bases de las estructuras, no en el terreno natural.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Paleta de bloques — Grecia</h3>
+    <div class="palette">
+      <div class="swatch"><div class="swatch-color" style="background:#e8e4dc"></div><div class="swatch-name">Cuarzo liso</div><span class="swatch-prio prio-main">primario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#d0ccc4"></div><div class="swatch-name">Cuarzo en pilares</div><span class="swatch-prio prio-main">primario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#b0b0a8"></div><div class="swatch-name">Piedra lisa</div><span class="swatch-prio prio-main">primario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#888880"></div><div class="swatch-name">Andesite pulido</div><span class="swatch-prio prio-acc">secundario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#5a6878"></div><div class="swatch-name">Deepslate liso</div><span class="swatch-prio prio-acc">secundario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#c9a84c"></div><div class="swatch-name">Oro (detalles)</div><span class="swatch-prio prio-detail">detalle</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#4a7a9a"></div><div class="swatch-name">Lapis liso</div><span class="swatch-prio prio-detail">detalle</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#2a3a28"></div><div class="swatch-name">Musgo (bases)</div><span class="swatch-prio prio-detail">detalle</span></div>
+    </div>
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body"><strong>Lo que NO usar en zona griega</strong>Terracota naranja o amarilla, arenisca, bloques de coral, madera de acacia. Cualquier cosa cálida rompe la paleta fría. La madera griega es roble o abedul, en cantidades mínimas — solo para puertas, escaleras interiores y muebles.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Estructuras tipo — cómo construir en estilo griego</h3>
+    <p><strong>La columna es el elemento central.</strong> Una columna griega en Minecraft tiene tres partes: base (2 bloques de losa apilada), fuste (pilares de cuarzo, entre 10 y 16 bloques), y capitel (losas o escaleras invertidas en cuarzo). Siempre en número impar: 3, 5, 7 columnas en una fachada.</p>
+    <p><strong>Los techos son triangulares (frontón).</strong> Nunca un techo plano en un edificio griego importante. El frontón se hace con escaleras de cuarzo subiendo hacia el centro, con relieves en el interior del triángulo.</p>
+    <p><strong>Los muros tienen frisos.</strong> Una franja horizontal de bloques distintos (cuarzo tallado, deepslate tallado) a media altura y en la parte superior de cualquier muro. Separa la pared en tres secciones: zócalo, muro principal, friso superior.</p>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Atenas del Norte — la capital</h3>
+    <p>La capital griega se construye en la cima de la montaña más alta del norte. El camino de subida es parte del diseño — escalinatas de piedra lisa con antorchas, estatuas de guerreros cada 20 bloques, hasta llegar a las puertas.</p>
+    <p>En el interior: la acrópolis (el punto más alto con el templo principal), el ágora (plaza central con NPCs), el puerto si hay costa cercana, y los barrios residenciales en terrazas bajando por la ladera.</p>
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body"><strong>Las murallas de la capital</strong>Tres capas: muro exterior en piedra lisa (6 bloques alto), camino de ronda entre muros, muro interior en cuarzo (8 bloques alto). Las torres en las esquinas son 4 bloques más altas que el muro. Las almenas son escaleras de cuarzo invertidas en el borde superior.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 EGIPTO -->
+<div class="chapter" id="egipto">
+  <div class="ch-eyebrow"><span class="num">05</span>egipto-el-sur.md</div>
+  <h2 class="ch-h2">Egipto — El Sur</h2>
+  <p class="ch-lead">El territorio egipcio ocupa el sur. Desierto, río central, calor visual en cada bloque. Una civilización que domina por permanencia — construyen para la eternidad, no para la guerra.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">El terreno egipcio</h3>
+    <p>El sur debe sentirse <strong>plano, árido y antiguo</strong>. Grandes extensiones de arena interrumpidas por el río central (el Nilo del mapa), que corre de sur a norte antes de desaparecer en la zona central.</p>
+    <p>Elementos de terreno: dunas de arena con variación de altura suave (nunca flat puro), cactus escasos, terracota amarilla aflorando del suelo como roca desértica, palmeras (bambú tall + hojas en la cima), el río con riberas de barro y juncos (bambú corto en los bordes).</p>
+    <div class="callout info">
+      <div class="callout-icon">🏜</div>
+      <div class="callout-body"><strong>Cómo hacer las dunas</strong>Usa //smooth 3 sobre un terreno de arena irregular. Alterna sand y sandstone en una proporción 70/30 en los cortes. La roca que aflora usa terracota naranja y yellow terracotta en capas. Nunca gravel ni cobblestone en zona desértica.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Paleta de bloques — Egipto</h3>
+    <div class="palette">
+      <div class="swatch"><div class="swatch-color" style="background:#e8c87a"></div><div class="swatch-name">Arenisca lisa</div><span class="swatch-prio prio-main">primario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#d4a850"></div><div class="swatch-name">Arenisca tallada</div><span class="swatch-prio prio-main">primario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#c87840"></div><div class="swatch-name">Terracota naranja</div><span class="swatch-prio prio-main">primario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#c8a040"></div><div class="swatch-name">Terracota amarilla</div><span class="swatch-prio prio-acc">secundario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#8a5030"></div><div class="swatch-name">Terracota marrón</div><span class="swatch-prio prio-acc">secundario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#c9a84c"></div><div class="swatch-name">Oro (extenso)</div><span class="swatch-prio prio-acc">secundario</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#181818"></div><div class="swatch-name">Obsidiana</div><span class="swatch-prio prio-detail">detalle</span></div>
+      <div class="swatch"><div class="swatch-color" style="background:#2a4030"></div><div class="swatch-name">Esmeralda (joya)</div><span class="swatch-prio prio-detail">detalle</span></div>
+    </div>
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body"><strong>Lo que NO usar en zona egipcia</strong>Cuarzo (demasiado frío y griego), piedra gris pura, andesite. La piedra base de Egipto siempre tiene tono cálido. Si necesitas algo oscuro, usa terracota marrón o blackstone con moderación en las tumbas y criptas.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Estructuras tipo — cómo construir en estilo egipcio</h3>
+    <p><strong>La masa es el elemento central.</strong> Los edificios egipcios son sólidos, con muros gruesos (3–4 bloques de espesor) que se inclinan ligeramente hacia adentro. Una pared egipcia no es vertical pura — tiene un ligero talud (el bloque superior está 1 atrás del inferior en muros altos).</p>
+    <p><strong>Los obeliscos son obligatorios.</strong> En cualquier entrada importante deben haber dos obeliscos simétricos. Un obelisco en Minecraft: base de 3×3 (5 bloques alto), luego 2×2 (10 bloques), luego 1×1 (6 bloques), punta de oro. Total: ~21 bloques de alto mínimo.</p>
+    <p><strong>Los pilonos definen las puertas.</strong> La entrada a cualquier recinto egipcio importante son dos torres trapezoidales (más anchas en la base que arriba) con una abertura entre ellas. Se decoran con terracota tallada simulando relieves.</p>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Ciudad de Ra — la capital</h3>
+    <p>La capital egipcia se construye en el delta del río, donde el agua se expande antes de perderse en el desierto. El agua es parte del diseño — canales atraviesan la ciudad, jardines colgantes en las orillas, barcazas decorativas.</p>
+    <p>En el interior: el Gran Templo de Ra (orientado al este, la puerta mira donde "sale el sol" en el mapa), la necrópolis real al oeste (pirámides de distintos tamaños), el mercado central junto al río, y los barrios con casas de adobe (terracota beige + techo plano).</p>
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body"><strong>Las murallas de la capital</strong>Una sola muralla exterior masiva (8–10 bloques de alto, 3 bloques de grosor) en arenisca, con relieves en la cara exterior hechos con arenisca tallada y terracota en patrones. Sin almenas — los egipcios usan un borde liso con bloques de oro cada 10 bloques como remate decorativo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 06 ZONA CENTRAL -->
+<div class="chapter" id="zona-central">
+  <div class="ch-eyebrow"><span class="num">06</span>zona-central.md</div>
+  <h2 class="ch-h2">La Zona Central</h2>
+  <p class="ch-lead">Los 5 territorios centrales son el corazón del conflicto. Aquí las dos civilizaciones colisionan. El terreno refleja esa colisión.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">El terreno de colisión</h3>
+    <p>La zona central no tiene identidad propia — tiene las marcas de ambas. Ruinas griegas con arena acumulada dentro. Obeliscos egipcios caídos sobre piedra gris. El terreno es irregular, como si hubiera sido deformado por batallas épicas repetidas.</p>
+    <p>Elementos: cráteres de explosión (deepslate quemado, blackstone, lava enfriada en los bordes), muros a medias de ambos estilos, estandartes caídos, tierra quemada (coarse dirt, gravel, ash-colored blocks).</p>
+    <div class="callout tip">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body"><strong>Cómo mezclar sin que parezca accidental</strong>Las ruinas de una facción deben estar claramente identificables — un arco griego a medias, no bloques de cuarzo al azar. La mezcla viene de dos culturas destruyendo y reconstruyendo, no de descuido visual.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Los 5 territorios centrales — concepto</h3>
+    <div class="territory-grid">
+      <div class="territory-card neutral">
+        <div class="tc-name">Valle de Ares</div>
+        <div class="tc-type">Estratégico · Disputado</div>
+        <div class="tc-desc">Un valle entre dos montañas, antiguo campo de batalla. El suelo tiene capas de deepslate quemado. Restos de ambos ejércitos. El Arena donde ocurre el evento de Ares.</div>
+        <div class="tc-tags"><span class="tc-tag">boss spawn</span><span class="tc-tag">alta visibilidad</span><span class="tc-tag">sin cobertura</span></div>
+      </div>
+      <div class="territory-card neutral">
+        <div class="tc-name">El Cruce</div>
+        <div class="tc-type">Estratégico · Paso obligado</div>
+        <div class="tc-desc">Un puente sobre el río central. Quien controla el puente controla el acceso entre norte y sur. Pequeño pero de valor desproporcionado.</div>
+        <div class="tc-tags"><span class="tc-tag">chokepoint</span><span class="tc-tag">pvp intenso</span><span class="tc-tag">tamaño pequeño</span></div>
+      </div>
+      <div class="territory-card neutral">
+        <div class="tc-name">Las Ruinas del Origen</div>
+        <div class="tc-type">PvE · Lore central</div>
+        <div class="tc-desc">Una estructura que no pertenece a ninguna facción. Anterior a Grecia y Egipto. Aquí empieza el onboarding y aquí está el lore más profundo del servidor.</div>
+        <div class="tc-tags"><span class="tc-tag">spawn onboarding</span><span class="tc-tag">sin pvp</span><span class="tc-tag">lore denso</span></div>
+      </div>
+      <div class="territory-card neutral">
+        <div class="tc-name">El Mercado Negro</div>
+        <div class="tc-type">Económico · Neutral</div>
+        <div class="tc-desc">Una ciudad caravana sin dueño formal. Arquitectura mezclada, comerciantes de ambas facciones. El único lugar donde griegos y egipcios comercian en paz (teórica).</div>
+        <div class="tc-tags"><span class="tc-tag">zona comercial</span><span class="tc-tag">npcs</span><span class="tc-tag">atmósfera sucia</span></div>
+      </div>
+      <div class="territory-card neutral">
+        <div class="tc-name">La Fortaleza Olvidada</div>
+        <div class="tc-type">Estratégico · Alta defensa</div>
+        <div class="tc-desc">Una fortaleza que ninguna facción construyó pero todos quieren. Muros intactos de una civilización anterior. Perfecta para defender, imposible de ignorar.</div>
+        <div class="tc-tags"><span class="tc-tag">defensas naturales</span><span class="tc-tag">valor estratégico</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 07 TERRITORIOS -->
+<div class="chapter" id="territorios-lista">
+  <div class="ch-eyebrow"><span class="num">07</span>los-25-territorios.md</div>
+  <h2 class="ch-h2">Los 25 Territorios</h2>
+  <p class="ch-lead">Cada territorio tiene una identidad única. No son copias con distintos nombres — cada uno tiene un elemento arquitectónico diferente, una función en el mapa y una historia implícita.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">Territorios de Grecia (norte)</h3>
+    <div class="territory-grid">
+      <div class="territory-card greece">
+        <div class="tc-name">Monte Olimpo</div><div class="tc-type">Capital · Grecia</div>
+        <div class="tc-desc">La cima más alta del mapa. Templo de Zeus en el pico. Nubes de partículas permanentes. La estructura más vertical del servidor.</div>
+        <div class="tc-tags"><span class="tc-tag">boss zeus</span><span class="tc-tag">200×200</span><span class="tc-tag">nivel máx 3</span></div>
+      </div>
+      <div class="territory-card greece">
+        <div class="tc-name">Atenas del Norte</div><div class="tc-type">Capital · Gobierno</div>
+        <div class="tc-desc">La ciudad más grande del norte. Acrópolis con Partenón, ágora, puerto. Centro administrativo y comercial de Grecia.</div>
+        <div class="tc-tags"><span class="tc-tag">capital griega</span><span class="tc-tag">mercado</span><span class="tc-tag">npcs</span></div>
+      </div>
+      <div class="territory-card greece">
+        <div class="tc-name">Puerto de Poseidón</div><div class="tc-type">Económico · Costa</div>
+        <div class="tc-desc">Puerto en la costa norte. Barcazas de guerra, faros, almacenes. Alta producción de recursos marítimos. El tridente de Poseidón se encuentra aquí.</div>
+        <div class="tc-tags"><span class="tc-tag">artefacto</span><span class="tc-tag">alta producción</span></div>
+      </div>
+      <div class="territory-card greece">
+        <div class="tc-name">Valle de Atenea</div><div class="tc-type">Estratégico · Academia</div>
+        <div class="tc-desc">Un recinto académico y de entrenamiento. Columnas, biblioteca, campo de combate. El escudo de Atenea reposa en el sanctasanctórum.</div>
+        <div class="tc-tags"><span class="tc-tag">artefacto</span><span class="tc-tag">defensa alta</span></div>
+      </div>
+      <div class="territory-card greece">
+        <div class="tc-name">Bosque de Artemisa</div><div class="tc-type">PvE · Caza</div>
+        <div class="tc-desc">El único bosque denso del norte griego. Templo circular en el centro. Animales sagrados que no pueden ser matados impunemente. El arco de Artemisa cuelga del árbol central.</div>
+        <div class="tc-tags"><span class="tc-tag">artefacto</span><span class="tc-tag">pve denso</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Territorios de Egipto (sur)</h3>
+    <div class="territory-grid">
+      <div class="territory-card egypt">
+        <div class="tc-name">Ciudad de Ra</div><div class="tc-type">Capital · Egipto</div>
+        <div class="tc-desc">La capital del sur. Gran templo orientado al este, pirámides reales al oeste, delta del río. La estructura más horizontal del servidor.</div>
+        <div class="tc-tags"><span class="tc-tag">capital egipcia</span><span class="tc-tag">200×200</span><span class="tc-tag">nivel máx 3</span></div>
+      </div>
+      <div class="territory-card egypt">
+        <div class="tc-name">Templo de Anubis</div><div class="tc-type">PvE · Sagrado</div>
+        <div class="tc-desc">Solo visible de noche — el terreno que lo rodea cambia al atardecer. Criptas subterráneas, puertas de obsidiana, el boss Anubis Guardián hace su aparición aquí.</div>
+        <div class="tc-tags"><span class="tc-tag">boss anubis</span><span class="tc-tag">solo nocturno</span><span class="tc-tag">artefacto</span></div>
+      </div>
+      <div class="territory-card egypt">
+        <div class="tc-name">Gran Biblioteca de Thoth</div><div class="tc-type">Económico · Conocimiento</div>
+        <div class="tc-desc">La mayor estructura interior del sur. Pasillos llenos de estanterías, mesas de escritura, antorchas. El báculo de Thoth está en la cámara más profunda.</div>
+        <div class="tc-tags"><span class="tc-tag">artefacto</span><span class="tc-tag">xp alta</span></div>
+      </div>
+      <div class="territory-card egypt">
+        <div class="tc-name">Pantano de Sobek</div><div class="tc-type">PvE · Peligroso</div>
+        <div class="tc-desc">La única zona pantanosa del sur, donde el Nilo se desborda. Cocodrilos (axolotls hostiles via MythicMobs), agua fangosa, el colmillo de Sobek en una cueva sumergida.</div>
+        <div class="tc-tags"><span class="tc-tag">artefacto</span><span class="tc-tag">terreno acuático</span></div>
+      </div>
+      <div class="territory-card egypt">
+        <div class="tc-name">Las Grandes Pirámides</div><div class="tc-type">Estratégico · Monumental</div>
+        <div class="tc-desc">Tres pirámides de tamaños distintos. Interior laberíntico con trampas. La corona de Ra está en la cámara del faraón de la pirámide central.</div>
+        <div class="tc-tags"><span class="tc-tag">artefacto</span><span class="tc-tag">laberinto interior</span><span class="tc-tag">icono visual</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 08 NUCLEO -->
+<div class="chapter" id="nucleo">
+  <div class="ch-eyebrow"><span class="num">08</span>el-nucleo.md</div>
+  <h2 class="ch-h2">El Núcleo del Asentamiento</h2>
+  <p class="ch-lead">El Núcleo es el corazón físico de cada territorio. No puede ser una baliza genérica — tiene que parecer parte del mundo. Hay dos versiones: griega y egipcia.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">Diseño del Núcleo Griego</h3>
+    <p>Un <strong>altar de mármol circular</strong> con un beacon en el centro. Cuatro columnas dóricas cortas (5 bloques) en los puntos cardinales. El bloque beacon está a nivel del suelo, incrustado en losas de cuarzo. Cuando está activo: luz azul. Cuando está en disputa: parpadeo de luz roja y azul (via el plugin).</p>
+    <p>El altar tiene un radio de 5 bloques alrededor del beacon, con suelo de cuarzo liso y escaleras de cuarzo como borde circular. Una antorcha de soul fire en cada columna.</p>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Diseño del Núcleo Egipcio</h3>
+    <p>Un <strong>pedestal de arenisca elevado</strong> (3 bloques alto, 5×5 base) con el beacon en la cima. Cuatro obeliscos cortos (7 bloques) en las esquinas. El suelo alrededor es terracota amarilla con un patrón en cruz de arenisca tallada. Cuando está activo: luz dorada. Cuando en disputa: parpadeo rojo.</p>
+  </div>
+
+  <div class="callout rule">
+    <div class="callout-icon">⚔</div>
+    <div class="callout-body"><strong>El Núcleo siempre en el centro geográfico del territorio</strong>El developer marca la posición exacta del Núcleo en el config. El builder debe dejar un espacio central despejado de al menos 11×11 bloques para el altar. No construir sobre él ni bloquear el acceso visual desde los lados.</div>
+  </div>
+</div>
+
+<!-- 09 INFRAESTRUCTURA -->
+<div class="chapter" id="infraestructura">
+  <div class="ch-eyebrow"><span class="num">09</span>torres-murallas.md</div>
+  <h2 class="ch-h2">Torres y Murallas</h2>
+  <p class="ch-lead">Las defensas tienen que verse como defensas. El developer las gestiona en código, pero el builder establece los modelos base que el plugin instancia.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">Torre Balista</h3>
+    <p>Una torre cuadrada (5×5 base) de 12 bloques de alto. Los primeros 8 bloques son muro sólido de piedra lisa. Los últimos 4 son una plataforma abierta con almenas (escaleras invertidas en el borde). En el centro de la plataforma: una trampa de dispensador que el plugin activa. La apariencia es la de una torreta de asedio.</p>
+    <p><strong>Versión griega:</strong> Piedra lisa + andesite, almenas de cuarzo.<br>
+    <strong>Versión egipcia:</strong> Arenisca + terracota, borde de oro en las almenas.</p>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Torre Mágica</h3>
+    <p>Una torre octagonal (7×7 circunscrita) de 15 bloques de alto. Más esbelta que la Balista. En la plataforma superior: un marco de end rod en el centro con bloques de cristal a los lados. La luz del beacon interno se ve a través del cristal. Visualmente: parece que hay energía mágica contenida en ella.</p>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Torre Vigía</h3>
+    <p>La más alta y delgada (3×3 base, 18 bloques). Una escalera de caracol interior. En la cima: una plataforma de 5×5 con antorchas en las esquinas y una campana en el centro (que el plugin activa como alarma). Parece un campanario de guardia.</p>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Murallas por nivel</h3>
+    <div class="scale-guide">
+      <div class="scale-row">
+        <span class="scale-name">Nivel I — Madera</span>
+        <span class="scale-size">4 alto, 1 grosor</span>
+        <span class="scale-desc">Madera de roble + vallas. Se ve provisional. Representa el primer asentamiento. Torres en esquinas de 6 bloques.</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-name">Nivel II — Piedra Antigua</span>
+        <span class="scale-size">6 alto, 2 grosor</span>
+        <span class="scale-desc">Cobblestone + mossy cobblestone. Almenas simples. Torres de 10 bloques. Parece una fortaleza medieval adaptada.</span>
+      </div>
+      <div class="scale-row">
+        <span class="scale-name">Nivel III — Obsidiana Rúnica</span>
+        <span class="scale-size">8 alto, 3 grosor</span>
+        <span class="scale-desc">Deepslate + crying obsidian en las juntas. Almenas con end rod. Torres de 14 bloques con cristal en la cima. Parece imparable.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 10 WORLDEDIT -->
+<div class="chapter" id="worldedit">
+  <div class="ch-eyebrow"><span class="num">10</span>worldedit-esencial.md</div>
+  <h2 class="ch-h2">WorldEdit — Comandos Esenciales</h2>
+  <p class="ch-lead">No todos los builders conocen todos los comandos. Estos son los que van a usar el 90% del tiempo en INVICTUS, con ejemplos concretos del proyecto.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">Selección y operaciones básicas</h3>
+    <div class="we-box">
+      <div class="we-title">Selección cúbica</div>
+      <span class="we-cmd">//wand → clic izq posición 1, clic der posición 2</span>
+      <span class="we-cmd">//expand 10 up → expandir selección 10 bloques arriba</span>
+      <span class="we-cmd">//contract 5 down → contraer 5 bloques hacia abajo</span>
+      <div class="we-desc">Para seleccionar un territorio completo: parado en el centro, <code>//expand 100 vert</code> selecciona toda la columna vertical, luego <code>//expand 50</code> en cada dirección.</div>
+    </div>
+    <div class="we-box">
+      <div class="we-title">Fill y replace</div>
+      <span class="we-cmd">//set sandstone → rellena toda la selección con arenisca</span>
+      <span class="we-cmd">//replace stone sandstone → cambia stone por sandstone en la selección</span>
+      <span class="we-cmd">//replace 0 sand → rellena el aire con arena (útil para dunas)</span>
+      <div class="we-desc">Para hacer el cambio de paleta entre versiones: seleccionar estructura griega existente, <code>//replace quartz_block sandstone</code> para convertirla a egipcia rápidamente.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Terreno y naturaleza</h3>
+    <div class="we-box">
+      <div class="we-title">Terreno orgánico</div>
+      <span class="we-cmd">//smooth 3 → suaviza el terreno en la selección (3 iteraciones)</span>
+      <span class="we-cmd">//naturalize → capa superior grass/dirt, debajo stone</span>
+      <span class="we-cmd">//overlay sand → pone una capa de arena encima del terreno</span>
+      <div class="we-desc">Para las dunas: generar terreno irregular con //set sand a distintas alturas, luego //smooth 2. Para el terreno griego: //naturalize después de esculpir las montañas.</div>
+    </div>
+    <div class="we-box">
+      <div class="we-title">Brush tool — pintar terreno a mano</div>
+      <span class="we-cmd">//brush sphere stone 4 → esfera de stone radio 4 en el item en mano</span>
+      <span class="we-cmd">//brush smooth 3 5 → suavizar con radio 5 al hacer clic</span>
+      <span class="we-cmd">//mask stone,cobblestone → el brush solo afecta a esos bloques</span>
+      <div class="we-desc">El brush sphere es la herramienta más potente para construir montañas y cuevas a mano. Radio 4–6 para trabajo grueso, radio 2 para detalles.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Estructuras y simetría</h3>
+    <div class="we-box">
+      <div class="we-title">Copiar y pegar (schematics)</div>
+      <span class="we-cmd">//copy → copiar desde tu posición como origen</span>
+      <span class="we-cmd">//paste -a → pegar ignorando aire (no sobreescribe lo que hay debajo)</span>
+      <span class="we-cmd">//rotate 90 → rotar la copia 90 grados antes de pegar</span>
+      <span class="we-cmd">//flip → voltear horizontalmente</span>
+      <div class="we-desc">Para las columnas: construye una, <code>//copy</code>, muévete 10 bloques, <code>//paste -a</code>. Para la muralla: construye un tramo de 10 bloques, cópialo y pégalo en línea repetidamente.</div>
+    </div>
+    <div class="we-box">
+      <div class="we-title">Stack — repetir en línea</div>
+      <span class="we-cmd">//stack 5 north → apila la selección 5 veces hacia el norte</span>
+      <span class="we-cmd">//stack 10 up → apila hacia arriba (para torres)</span>
+      <div class="we-desc">Imprescindible para murallas. Construye un segmento de 8 bloques, selecciónalo, <code>//stack 20 north</code> y tienes 160 bloques de muralla idéntica en segundos. Luego añade variación manual.</div>
+    </div>
+    <div class="we-box">
+      <div class="we-title">Guardar como schematic</div>
+      <span class="we-cmd">//schem save torre_balista_griega</span>
+      <span class="we-cmd">//schem load torre_balista_griega</span>
+      <span class="we-cmd">//schem list → ver todos los guardados</span>
+      <div class="we-desc">Guarda cada modelo de torre, cada tipo de muralla, cada estilo de portal como schematic. El developer los usa en el plugin para instanciarlos automáticamente cuando un clan construye infraestructura.</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body"><strong>Nombres de schematic acordados con el developer</strong>El developer espera archivos con nombres exactos para poder referenciarlos en el código. Usar siempre este formato: <code>tower_ballista_greece</code>, <code>tower_ballista_egypt</code>, <code>tower_magic_greece</code>, <code>wall_wood</code>, <code>wall_stone</code>, <code>wall_obsidian</code>, <code>nucleus_greece</code>, <code>nucleus_egypt</code>.</div>
+  </div>
+</div>
+
+<!-- 11 REGIONES -->
+<div class="chapter" id="regiones">
+  <div class="ch-eyebrow"><span class="num">11</span>regiones-worldguard.md</div>
+  <h2 class="ch-h2">Regiones WorldGuard</h2>
+  <p class="ch-lead">El builder define las regiones físicas. El developer las conecta al TerritoryManager. Tienen que estar perfectamente alineadas.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">Protocolo de creación de regiones</h3>
+    <p>Cada territorio del mapa necesita su región de WorldGuard con un nombre exacto acordado. El nombre de la región es el mismo que el ID del territorio en el código.</p>
+    <div class="we-box">
+      <div class="we-title">Crear una región de territorio</div>
+      <span class="we-cmd">//wand → seleccionar el área del territorio</span>
+      <span class="we-cmd">/rg define monte_olimpo → crear la región con ID "monte_olimpo"</span>
+      <span class="we-cmd">/rg flag monte_olimpo pvp allow → permitir pvp en el territorio</span>
+      <span class="we-cmd">/rg flag monte_olimpo build deny → el plugin gestiona el build</span>
+      <span class="we-cmd">/rg info monte_olimpo → verificar que quedó bien</span>
+    </div>
+    <div class="we-box">
+      <div class="we-title">Región especial — Lobby y Spawn</div>
+      <span class="we-cmd">/rg define invictus_lobby</span>
+      <span class="we-cmd">/rg flag invictus_lobby pvp deny</span>
+      <span class="we-cmd">/rg flag invictus_lobby build deny</span>
+      <span class="we-cmd">/rg flag invictus_lobby mob-damage deny</span>
+    </div>
+    <div class="we-box">
+      <div class="we-title">Región de zona de recuperación</div>
+      <span class="we-cmd">/rg define recovery_zone</span>
+      <span class="we-cmd">/rg flag recovery_zone pvp deny</span>
+      <span class="we-cmd">/rg flag recovery_zone heal-amount 2</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">IDs de región — lista completa acordada</h3>
+    <div class="structure"><span class="hl-gold">// Zonas especiales
+</span><span class="hl-w">invictus_lobby          </span><span class="hl-dim">→ lobby principal
+invictus_spawn          </span><span class="hl-dim">→ spawn de nuevos jugadores
+recovery_zone           </span><span class="hl-dim">→ zona segura post-derrota
+ruinas_del_origen       </span><span class="hl-dim">→ zona onboarding (sin pvp)
+
+</span><span class="hl-g">// Territorios Grecia (norte)
+</span><span class="hl-w">monte_olimpo            ciudad_de_atenas
+puerto_poseidon         valle_atenea
+bosque_artemisa         colina_ares_norte
+paso_del_norte          rio_estigio
+aldea_esparta           bahia_tritones
+
+</span><span class="hl-e">// Territorios Egipto (sur)
+</span><span class="hl-w">ciudad_de_ra            templo_anubis
+gran_biblioteca_thoth   pantano_sobek
+grandes_piramides       desierto_rojo
+oasis_central           mina_del_faraon
+porto_alejandria        catacumbas_reales
+
+</span><span class="hl-gold">// Territorios Centro (disputados)
+</span><span class="hl-w">valle_de_ares           el_cruce
+ruinas_del_origen       mercado_negro
+la_fortaleza_olvidada</span></div>
+  </div>
+</div>
+
+<!-- 12 CHECKLIST -->
+<div class="chapter" id="checklist">
+  <div class="ch-eyebrow"><span class="num">12</span>checklist-final.md</div>
+  <h2 class="ch-h2">Checklist Final</h2>
+  <p class="ch-lead">Antes de entregar cualquier territorio al developer para que lo conecte al plugin, debe pasar por esta lista. Si falta algo, el developer no puede hacer su trabajo.</p>
+
+  <div class="sec">
+    <h3 class="sec-h3">Por cada territorio</h3>
+    <ul class="checklist">
+      <li>La región WorldGuard está creada con el ID correcto de la lista</li>
+      <li>El Núcleo del Asentamiento tiene un espacio despejado de 11×11 en el centro geográfico</li>
+      <li>Hay al menos 3 posiciones viables para colocar torres (terreno plano, visibilidad)</li>
+      <li>Las murallas tienen espacio para nivel I (madera), II (piedra) y III (obsidiana)</li>
+      <li>El territorio tiene identidad visual clara — alguien que lo ve por primera vez sabe a qué facción pertenece</li>
+      <li>Hay al menos 1 punto visual alto (torre, colina, estructura elevada) desde donde se ve todo el territorio</li>
+      <li>Los bordes del territorio son visualmente claros (terreno, agua, cambio de material)</li>
+      <li>El schematic del Núcleo (griega o egipcia según la facción) está guardado con el nombre correcto</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Para el mapa completo</h3>
+    <ul class="checklist">
+      <li>La transición norte (Grecia) → centro → sur (Egipto) es gradual y legible caminando</li>
+      <li>Desde cualquier punto del mapa se ve al menos otra estructura en el horizonte</li>
+      <li>Los 5 territorios centrales tienen identidad de "tierra de nadie" — ni griega ni egipcia</li>
+      <li>El lobby está terminado con los dos portales de facción funcionales</li>
+      <li>La zona de recuperación (recovery zone) existe y está delimitada</li>
+      <li>Las Ruinas del Origen (spawn onboarding) están completas con el NPC guide placeholder</li>
+      <li>Todos los schematics de infraestructura están guardados con los nombres correctos</li>
+      <li>Todas las regiones WorldGuard están creadas y verificadas con /rg info</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h3 class="sec-h3">Para la entrega de schematics al developer</h3>
+    <ul class="checklist">
+      <li><code>nucleus_greece.schem</code> — altar circular con beacon, columnas, soul fire</li>
+      <li><code>nucleus_egypt.schem</code> — pedestal elevado con beacon, obeliscos, luz dorada</li>
+      <li><code>tower_ballista_greece.schem</code> y <code>tower_ballista_egypt.schem</code></li>
+      <li><code>tower_magic_greece.schem</code> y <code>tower_magic_egypt.schem</code></li>
+      <li><code>tower_watchtower_greece.schem</code> y <code>tower_watchtower_egypt.schem</code></li>
+      <li><code>wall_wood.schem</code> — segmento de 8 bloques de largo</li>
+      <li><code>wall_stone.schem</code> — segmento de 8 bloques de largo</li>
+      <li><code>wall_obsidian.schem</code> — segmento de 8 bloques de largo</li>
+    </ul>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">🏛</div>
+    <div class="callout-body"><strong>El criterio final</strong>Muéstrale una captura de pantalla de cada territorio a alguien que no sabe nada de INVICTUS. Si esa persona no puede decir si es "griega, egipcia o zona de guerra" en 5 segundos, hay que trabajar más la identidad visual. El mundo tiene que hablar sin palabras.</div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+const sections = Array.from(document.querySelectorAll('.chapter[id]'));
+const links = document.querySelectorAll('.sb-link[href^="#"]');
+function updateNav(){
+  let cur = sections[0];
+  for(const s of sections){ if(s.getBoundingClientRect().top <= 100) cur = s; }
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+cur.id));
+}
+window.addEventListener('scroll', updateNav, {passive:true});
+updateNav();
+</script>
+</body>
+</html>
